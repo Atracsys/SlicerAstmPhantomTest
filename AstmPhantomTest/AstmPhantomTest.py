@@ -905,11 +905,10 @@ class AstmPhantomTestLogic(ScriptedLoadableModuleLogic, vtk.vtkObject):
 
     # Loading some sounds
     self.sounds = {}
-    self.sounds["plop"] = qt.QSound(self.resourcePath + "sounds/plop.wav")
-    self.sounds["done"] = qt.QSound(self.resourcePath + "sounds/done.wav")
-    self.sounds["danger"] = qt.QSound(self.resourcePath + "sounds/danger.wav")
-    self.sounds["error"] = qt.QSound(self.resourcePath + "sounds/error.wav")
-    self.sounds["touchdown"] = qt.QSound(self.resourcePath + "sounds/touchdown.wav")
+    for soundName in ["plop", "done", "danger", "error", "touchdown"]:
+      sound = qt.QSoundEffect()
+      sound.setSource(qt.QUrl.fromLocalFile(self.resourcePath + "sounds/" + soundName + ".wav"))
+      self.sounds[soundName] = sound
 
   def initialize(self):
     self.operatorId = None
